@@ -25,6 +25,7 @@ jobs:
           test -s _site/index.html
           test -s _site/index.pdf
           test -s _site/figures/interactive_map.html
+          install -m 0644 -D DC_Library_Showcase_Poster.pdf _site/showcase/DC_Library_Showcase_Poster.pdf
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload the Pages artifact
