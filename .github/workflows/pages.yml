@@ -1,0 +1,36 @@
+name: Deploy Quarto manuscript
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the manuscript archive
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Extract and check the static site
+        run: |
+          unzip -q site.zip -d _site
+          test -s _site/index.html
+          test -s _site/index.pdf
+          test -s _site/figures/interactive_map.html
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy the manuscript
+        id: deployment
+        uses: actions/deploy-pages@v4
